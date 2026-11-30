@@ -1,0 +1,257 @@
+:root{color-scheme:light;--ink:#25231f;--muted:#625d53;--paper:#faf6ec;--accent:#904535}
+body{background:radial-gradient(ellipse at 20% 12%,#f7f3ea,#f0ebdc 67%);color:var(--ink)}
+.home{max-width:none;grid-template-columns:44% 50%;gap:6%;padding:0 5% 0 0;align-items:center}
+.home-intro{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:0 4% 29px 9.5%;transform:translateY(-105px)}
+.home-intro::after,.shelf::after{content:"";position:absolute;inset:auto 0 0;width:100%;height:24px;background:linear-gradient(#6b4830,#49301f);filter:none;border-radius:2px;box-shadow:0 15px 18px #33281745}
+.home h1{font-size:clamp(38px,6.25vw,105px);letter-spacing:-.06em;line-height:.93;text-wrap:nowrap}
+.author{justify-self:end;margin:0;white-space:nowrap;color:inherit;font:clamp(15px,1.6vw,25px) Georgia,serif}
+.shelf{padding:0 3.8% 20px;transform:translateY(105px)}
+.spine{height:clamp(67px,7.2vw,111px);padding-left:17%;font-size:clamp(17px,2.1vw,34px);border-radius:4px;color:#f4d5a0}
+.spine::before{inset:6px 9px;border:1px solid #fff1bc57;background:linear-gradient(90deg,transparent 3%,#fff1bc57 3.2%,transparent 3.4%,transparent 10%,#fff1bc57 10.2%,transparent 10.4%);width:auto;pointer-events:none}
+.spine:not(.pulling)::after{display:none}
+.spine[data-route=background]{--cloth:#38514d;--width:93%;--angle:-1deg}
+.spine[data-route=story]{--cloth:#996742;--width:87%;--offset:17px;--angle:0deg}
+.spine[data-route=analysis]{--cloth:#30384b;--width:92%;--angle:-1deg;color:#e2e6f0}
+.view{width:90%;max-width:1500px;padding:37px 0 42px}
+.view-header{padding:0 0 19px;border-bottom:1px solid #514b4038}
+.back,.action{border-radius:0;border:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:12px 0;background:transparent}
+.back:hover,.action:hover{color:var(--accent);background:transparent}
+.action{padding:12px 19px}
+.action.primary{background:#25231f;color:white;padding-inline:26px}
+.action.primary:hover{background:#4a4033}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.reading-sections{grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,80px);padding:57px 3% 18px}
+.entry{padding:0;border:0;background:none;border-radius:0}
+.entry h2{font-size:clamp(22px,2vw,30px);margin:0 0 40px}
+.entry p{color:inherit;font:16px/1.46 Georgia,serif;max-width:none;margin-top:22px}
+.stage{overflow:clip;padding:20px 8px 30px;min-height:0}
+.stage:has(.envelope){min-height:min(57vh,540px);align-content:end;padding-top:7vh}
+.envelope{width:min(75%,470px);margin:0 auto 12px;filter:drop-shadow(0 20px 17px #45321b30)}
+.env-base,.env-front,.flap{border-radius:1px}.seal{display:none}
+.env-front{background:linear-gradient(25deg,#d8b78c 62%,#d0a977 63%)}
+.flap{clip-path:polygon(0 0,100% 0,100% 58%,0 58%);background:#dfc39c}
+.story-title,.from{font:400 clamp(24px,4vw,45px)/1.15 Georgia,serif;color:var(--ink);margin:22px 0 37px}
+.signoff{font:400 clamp(17px,2.3vw,27px)/1.25 Georgia,serif;margin-top:-20px}
+.deck{width:100%;margin:0;isolation:isolate}
+.deck::before,.deck::after{content:"";position:absolute;inset:4px 4px -2px;background:#f8f3e7;border:1px solid #d5cbbb;border-radius:0;transform:translate(6px,4px) rotate(1.1deg);z-index:-2;box-shadow:0 14px 24px #47371e30}
+.deck::after{transform:translate(-2px,3px) rotate(-.8deg);z-index:-1}
+.letter-card{padding:0;border:0;border-radius:0;background:#faf6eb;box-shadow:0 16px 28px #48382236}
+.slide{position:relative;aspect-ratio:16/9}
+.slide img{display:block;width:100%;height:100%}
+.slide .note-ref{position:absolute;transform:translate(-50%,-50%);min-width:12px;min-height:13px;background:#fad58933;padding:0;border-bottom:1px solid #976733}
+.slide .note-ref:hover,.slide .note-ref[aria-expanded=true]{background:#f4bb5270}
+.story-controls:has(output){
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  gap:clamp(8px,2vw,15px);
+}
+.story-controls:has(output) button:first-child{justify-self:start}
+.story-controls:has(output) button:last-child{justify-self:end}
+.story-controls output{justify-self:center;color:var(--muted);font-variant-numeric:tabular-nums}
+.document{width:min(100%,875px);margin:clamp(25px,6vh,68px) auto 0;border:1px solid #6a625342;border-radius:0;background:#e8e1d2;display:grid;place-items:center;color:#62594c}
+@media(max-width:950px){.home h1{font-size:clamp(36px,6.4vw,70px)}}
+@media(max-width:720px){.home{grid-template-columns:1fr;gap:55px;align-content:center;padding:36px 6%}.home-intro,.shelf{transform:none}.home-intro{padding-left:0}.home h1{font-size:clamp(42px,9.3vw,72px)}.reading-sections{grid-template-columns:1fr;gap:44px;padding-top:30px}.entry h2{margin-bottom:20px}.stage:has(.envelope){min-height:0;padding-top:90px}}
+/* Keep the raised flap and sheet visible beyond the stage. */
+.stage:has(.envelope){overflow:visible}
+.envelope{
+  width:min(760px,84vw,76svh);
+  aspect-ratio:1.62;
+  filter:drop-shadow(0 30px 24px #432e1b2e) drop-shadow(0 8px 7px #432e1b1f);
+}
+.envelope .flap{
+  height:58%;
+  background:radial-gradient(ellipse at 50% 0,#fff6e07a,transparent 48%),
+    linear-gradient(100deg,transparent 46%,#68432014 49%,#fff3d933 50%,transparent 53%),#dfc49e;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  filter:drop-shadow(0 3px 2px #51331824);
+  backface-visibility:visible;
+  transform-origin:top center;
+}
+.envelope .letter-slip{bottom:5%;background:repeating-linear-gradient(0deg,transparent 0 28px,#9c765019 29px 30px),#fff8eb}
+.envelope.opening .flap{animation:open-flap 600ms ease-in-out both}
+.envelope.closing .flap{animation:open-flap 600ms 340ms ease-in-out reverse both}
+.opening .letter-slip{animation:rise-paper 800ms cubic-bezier(.22,1,.36,1) 380ms both}
+.closing .letter-slip{animation:rise-paper 570ms cubic-bezier(.25,.55,.25,1) reverse both}
+.letter-card.revealed{animation:soft-reveal .42s cubic-bezier(.16,1,.3,1) both}
+.letter-card.incoming{animation:soft-enter .62s cubic-bezier(.2,.72,.23,1) both}
+.letter-card.outgoing{animation:soft-exit .56s cubic-bezier(.44,.04,.64,1) both}
+.letter-card.filing{animation:soft-file .48s cubic-bezier(.45,0,.33,1) both}
+@keyframes open-flap{
+  0%{transform:rotateX(0);z-index:4}
+  49%{z-index:4;animation-timing-function:step-end}
+  50%{transform:rotateX(90deg);z-index:1;animation-timing-function:ease-out}
+  100%{transform:rotateX(180deg);z-index:1}
+}
+@keyframes rise-paper{from{transform:translateY(0)}to{transform:translateY(-64%)}}
+@keyframes soft-reveal{from{transform:translateY(16px) scale(.985);opacity:.35}to{transform:none;opacity:1}}
+@keyframes soft-enter{from{transform:translateX(calc(var(--dir)*29%)) translateY(9px) rotate(calc(var(--dir)*1.4deg)) scale(.99);opacity:0}to{transform:none;opacity:1}}
+@keyframes soft-exit{to{transform:translateX(calc(var(--dir)*23%)) translateY(9px) rotate(calc(var(--dir)*1.4deg)) scale(.985);opacity:0}}
+@keyframes soft-file{to{transform:translateY(42px) scale(.93);opacity:0}}
+
+/* The envelope is assembled from paper folds so the lid can lift independently. */
+.envelope .env-base{
+  background:linear-gradient(135deg,#e2c49d,#b98e61);
+  box-shadow:inset 0 0 0 1px #91643f50;
+}
+.envelope .env-front{
+  clip-path:none;
+  background:none;
+  isolation:isolate;
+}
+.envelope .env-front::before,.envelope .env-front::after,.envelope .flap::before{
+  content:"";
+  position:absolute;
+  inset:0;
+}
+.envelope .env-front::before{
+  clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%);
+  background:linear-gradient(90deg,#ffffff16 49.9%,#56331619 50%),linear-gradient(130deg,#e8cba4,#c49a6c);
+  box-shadow:inset 0 0 0 1px #9b744948;
+}
+.envelope .env-front::after{
+  clip-path:polygon(0 0,50% 62%,100% 0,100% 25.2%,50% 76%,0 25.2%);
+  background:linear-gradient(130deg,#dbbb91,#c49b70);
+}
+.envelope .env-front{
+  filter:drop-shadow(0 2px 2px #845a3844);
+}
+.envelope .flap{
+  height:62%;
+  background:#fff5e1;
+  filter:drop-shadow(0 2px 2px #74503224);
+}
+.envelope .flap::before{
+  clip-path:polygon(0 0,100% 0,50% 93%);
+  background:linear-gradient(#fff6e132 0 2.4%,transparent 2.5%),
+    linear-gradient(100deg,transparent 46%,#89633312 49%,#fff0cc40 51%,transparent 55%),
+    radial-gradient(ellipse at 48% 4%,#f0daba,#ddbe96 79%);
+}
+
+/* Lock the viewport. Long content scrolls inside its own reading area. */
+html,body,#app{
+  height:100%;
+  min-height:0;
+  overflow:hidden;
+}
+#app{height:100dvh}
+.home{
+  height:100%;
+  min-height:0;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.home-intro{transform:translateY(clamp(-105px,-11dvh,0px))}
+.shelf{transform:translateY(clamp(0px,11dvh,105px))}
+.spine{height:clamp(55px,min(7.2vw,13dvh),111px)}
+.view{
+  height:100%;
+  min-height:0;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr);
+  padding-block:clamp(12px,4dvh,37px) clamp(10px,3dvh,26px);
+}
+.view-header{grid-row:1;padding-bottom:clamp(5px,1.8dvh,19px)}
+.view-body{
+  grid-row:2;
+  min-width:0;
+  min-height:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+.story-view .view-body{
+  display:grid;
+  grid-template-rows:minmax(0,1fr) auto auto;
+  overflow:hidden;
+}
+.story-view .stage{
+  min-height:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  align-items:safe center;
+}
+.story-view .stage:has(.envelope){
+  min-height:0;
+  padding-top:0;
+  align-content:normal;
+}
+.story-view .envelope{width:min(760px,82vw,67dvh)}
+.story-view .story-title{margin:clamp(6px,2dvh,22px) 0 clamp(10px,3dvh,37px)}
+.story-controls{padding-top:4px}
+@media(max-width:720px){
+  .home{align-content:safe center;gap:clamp(17px,7dvh,55px);padding-block:clamp(12px,5dvh,36px)}
+  .home-intro,.shelf{transform:none}
+}
+@media(max-height:520px){
+  .home-intro,.shelf{transform:none}
+  .home h1{font-size:clamp(32px,min(6.25vw,13dvh),62px)}
+  .story-view .envelope{width:min(70vw,57dvh)}
+}
+.story-view .stage:has(.envelope){
+  align-items:end;
+  padding-bottom:clamp(8px,2.5dvh,28px);
+}
+.story-view .stage:has(.opening,.closing){overflow:visible}
+
+/* Source coordinates place the translucent ink over each annotated phrase. */
+.slide .footnote-highlight{
+  min-width:0;
+  min-height:0;
+  border:0;
+  border-radius:2px;
+  background:linear-gradient(transparent 18%,#ffdc6570 18% 91%,transparent 91%);
+  mix-blend-mode:multiply;
+}
+.slide .footnote-highlight:hover,.slide .footnote-highlight[aria-expanded=true]{
+  background:linear-gradient(transparent 12%,#ffc747a1 12% 95%,transparent 95%);
+}
+
+.story-view .letter-signoff{animation:reveal .45s both}
+.letter-signoff-detail{
+  display:block;
+  margin-top:.65em;
+  font-size:clamp(15px,2.1vw,25px);
+  line-height:1.32;
+}
+
+/* Center the sheet in the viewport while leaving room for the fixed controls. */
+.story-view .stage:has(.deck){
+  align-items:safe center;
+  padding-block:8px clamp(28px,6dvh,72px);
+}
+.story-view .stage:has(.envelope){
+  align-items:safe center;
+  padding-block:8px 12px;
+}
+
+
+/* Keep the envelope, caption, and action together in both sealed states. */
+.story-view .view-body:has(.envelope){
+  grid-template-rows:auto auto auto;
+  align-content:safe center;
+  row-gap:clamp(12px,2.4dvh,24px);
+  overflow-y:auto;
+}
+.story-view .stage:has(.envelope){padding-block:0}
+.story-view .stage:has(.envelope) .envelope{margin-block:0}
+.story-view .view-body:has(.envelope) .story-title{margin:0}
+.story-view .view-body:has(.envelope) .story-controls{padding:0}
+.story-view .view-body:has(.closing) :is(.story-title,.story-controls){visibility:hidden}
+.story-view .view-body:has(.closing) .letter-signoff{animation:none}
+
+.entry .translation-examples{
+  margin:10px 0 0;
+  padding-inline-start:1.25em;
+  font:16px/1.46 Georgia,serif;
+}
+.translation-examples li+li{margin-top:.22em}
+
+/* Fit the entire slide between the header and reading controls. */
+.story-view .stage:has(.deck){
+  container-type:size;
+  overflow:clip;
+}
+.story-view .stage .deck{
+  width:min(97%,calc(100cqh * 16 / 9));
+  min-width:0;
+}
