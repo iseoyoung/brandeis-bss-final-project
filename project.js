@@ -1,4 +1,4 @@
-const analysisPdf = null; // Set to the supplied PDF asset when it is available.
+const analysisPdf = 'analysis.pdf';
 const titles = {background:'Background',story:'Read Story',analysis:'Analysis'};
 const app = document.querySelector('#app');
 const note = document.querySelector('#note');
